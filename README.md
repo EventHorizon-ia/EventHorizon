@@ -1,215 +1,174 @@
-| Project | What it is | Status |
+# EventHorizon
+
+### Engineering what comes next.
+
+**Independent Technology & Software Engineering**
+
+EventHorizon is an independent technology organization focused on building digital solutions and exploring ambitious technological ideas.
+
+We operate across two complementary areas:
+
+- **EventHorizon-Web** — software development, digital products and engineering solutions.
+- **EventHorizon-AI** — applied artificial intelligence, quantitative research and predictive modeling.
+
+Our work combines practical engineering with a long-term commitment to technological research.
+
+---
+
+## Divisions
+
+### EventHorizon-Web
+
+**Software · Web Development · Digital Solutions**
+
+<sup>ACTIVE DIVISION</sup>
+
+EventHorizon-Web develops digital solutions for businesses and institutions.
+
+Our scope includes:
+
+- Institutional websites and landing pages.
+- Web applications and software systems.
+- UI/UX design and digital interfaces.
+- Backend development and database integration.
+- Deployment and infrastructure.
+- Maintenance, security and continuous improvement.
+
+Our current operational focus is delivering useful software, establishing client relationships and building sustainable engineering capabilities.
+
+### EventHorizon-AI
+
+**Artificial Intelligence · Applied Research · Quantitative Modeling**
+
+<sup>RESEARCH ON HOLD</sup>
+
+EventHorizon-AI represents our research-oriented division.
+
+Its work has explored predictive modeling, time-series forecasting, quantitative methods and rigorous empirical evaluation.
+
+Research projects currently include:
+
+| Project | Research area | Status |
 |---|---|---|
-| [**EventHorizon Demand**](https://github.com/EventHorizon-ia/demand-m5) | Retail demand forecasting on the M5 benchmark | ✅ MVP technically validated · market validation ongoing |
-| [**EventHorizon Crypto**](https://github.com/EventHorizon-ia/crypto-h0-edge) | BTC/USDT short-horizon direction research |  Economic case study · economically unviable |
-| [**honest-validation-toolkit**](https://github.com/EventHorizon-ia/honest-validation-toolkit) | Open-source validation methods for time-series models |  Shared library |
+| EventHorizon Demand | Retail demand forecasting | Frozen — commercial validation incomplete |
+| EventHorizon Crypto | Short-horizon financial prediction | Frozen — economically unviable under evaluated assumptions |
+| Honest Validation Toolkit | Time-series model validation | Shared open-source research infrastructure |
 
-> **Technical validation and market validation are separate problems.**
+Research activities are currently paused while resources and operational efforts are directed toward EventHorizon-Web.
 
----
-
-## Why This Exists
-
-Most AI forecasting projects sell hype. We sell proof.
-
-Every model released under the EventHorizon umbrella passes through a rigorous
-validation pipeline before it is considered technically validated. We document
-failures as carefully as successes, because **honest methodology is the product**.
-
-But a validated model is not automatically a valuable product.
-
-A forecasting system can be statistically accurate and still fail to create
-enough operational or economic value for a business to adopt it. That is why
-EventHorizon also investigates **where forecasting actually matters** — and
-under what operational conditions prediction errors become costly enough to
-justify a solution.
+The research infrastructure and previous findings remain documented for future reference.
 
 ---
 
-## Products
+## Research Archive
 
-| Product | Domain | Status | Honest Notes |
-|---|---|---|---|
-| **EventHorizon Crypto** | BTC/USDT 5-second direction |  Economic case study | Economically unviable under the evaluated execution assumptions; published as a complete negative-result case study |
-| **EventHorizon Demand** | Retail demand forecasting (M5 Walmart) |  MVP technically validated ·  Market validation ongoing | **31.03% overall WAPE** without `lag_365`; outperformed the naive lag-7 baseline in 7/7 stores | Current MVP result; legacy 30.93% WAPE retained only as historical context |
+### EventHorizon Demand
 
+**Domain:** Retail demand forecasting  
+**Benchmark:** M5 Walmart dataset  
+**Status:** Frozen — not commercially validated
 
----
+EventHorizon Demand explored machine-learning approaches to daily and weekly retail demand forecasting.
 
-## EventHorizon Demand
+The latest documented MVP experiment achieved:
 
-![EventHorizon Demand — WAPE by store, M5 temporal holdout validation](docs/images/demand-validation.png)
-
-**EventHorizon Demand** is a machine-learning system for daily and weekly
-demand forecasting.
-
-**Repository:** [eventhorizon-demand](https://github.com/EventHorizon-ia/eventhorizon-demand)  
-**Research:** [demand-m5](https://github.com/EventHorizon-ia/demand-m5)
-
-The current MVP uses historical sales, temporal features, price and
-promotional information to estimate future demand. It does **not** use
-`lag_365`, making it more suitable for use cases with shorter sales history.
-
-On the M5 retail benchmark, the current MVP achieved:
-
-| Metric | EventHorizon Demand MVP |
+| Metric | Historical result |
 |---|---:|
-| Overall WAPE | **31.03%** |
-| Validation setup | Temporal holdout: train ≤ 2014, validate ≥ 2015 |
-| Feature set | No `lag_365`; includes short-term lags, EWMA, rolling volatility, calendar, price and promotion features |
-| Store-level result | Outperformed the naive lag-7 baseline in 7/7 stores |
+| Overall WAPE | 31.03% |
+| Evaluation | Temporal holdout |
+| Store-level comparison | Outperformed naive lag-7 baseline in 7/7 stores |
 
-These results establish **technical model performance**, not business ROI.
+These results describe performance on a public benchmark. They do not establish commercial viability, operational impact or business ROI.
 
-A previous legacy model achieved 30.93% WAPE, but it used `lag_365` and was
-trained before a weekend-feature bug fix. It is retained only as historical
-context and must not be interpreted as the current MVP’s performance.
+Market validation remained incomplete, and development was subsequently frozen.
 
-Current research focuses on identifying real-world situations where improved
-forecasting can meaningfully change purchasing, production, or replenishment
-decisions.
+**Research repositories:**
+- [demand-m5](https://github.com/EventHorizon-ia/demand-m5)
+- [eventhorizon-demand](https://github.com/EventHorizon-ia/eventhorizon-demand)
 
----
+### EventHorizon Crypto
 
-## EventHorizon Crypto
+**Domain:** BTC/USDT short-horizon prediction  
+**Task:** Five-second directional classification  
+**Status:** Frozen
 
-**Model:** `h0_edge_v2` — `mente_h0_v2_h0_20260717_161041.pt`  
-**Task:** BTC/USDT 5-second directional classification (H0).  
-**Evaluation:** temporal validation period; simulated maker execution.
+EventHorizon Crypto investigated short-horizon directional prediction using quantitative modeling and simulated execution.
 
-This checkpoint was evaluated with simulated limit orders placed one tick away
-from the current price, with a five-second waiting window. Trades were closed
-at the price five seconds after the signal.
+The evaluated strategy was economically unviable under the tested execution assumptions.
 
-Under the evaluated assumptions, the strategy was economically unviable.
-
-**Explore the public audit dashboard:**  
- [EventHorizon Crypto Dashboard](https://eventhorizon-ia.github.io/EventHorizon/dashboard-en.html)
+The project remains documented as a negative-result research case study, including its methodological limitations.
 
 **Research repository:** [crypto-h0-edge](https://github.com/EventHorizon-ia/crypto-h0-edge)
 
-### Honest limitations
+**Historical audit dashboard:** [EventHorizon Crypto Dashboard](https://eventhorizon-ia.github.io/EventHorizon/dashboard-en.html)
 
-- The evaluation period was also used for checkpoint selection.
-- The simulation assumes that a limit order fills when the price touches its
-  level; it does not model queue position, partial fills, or adverse selection.
-- Signals may overlap; the simulation does not model position limits, order
-  cancellation, or risk management.
-- The displayed execution test used a zero maker fee; fee sensitivity was
-  evaluated separately.
+### Honest Validation Toolkit
 
-**Conclusion:** technically evaluated, but not economically viable under the
-tested execution assumptions.
+An open-source collection of tools and methods developed during EventHorizon research.
+
+The project focuses on reproducible evaluation, temporal validation and statistical testing for predictive models.
+
+**Repository:** [honest-validation-toolkit](https://github.com/EventHorizon-ia/honest-validation-toolkit)
 
 ---
 
-## From Model to Product
+## Engineering Philosophy
 
-A forecasting model can perform well on historical data without necessarily
-solving a sufficiently painful business problem.
+Our work is guided by a few principles:
 
-For **EventHorizon Demand**, current market research focuses on identifying
-businesses where forecasting errors have meaningful operational consequences.
+| Principle | Meaning |
+|---|---|
+| **Rigor over Hype** | Technical claims should be supported by evidence. |
+| **Transparency over Marketing** | Limitations and failures deserve documentation. |
+| **Engineering over Appearance** | Solutions should work reliably, not merely look impressive. |
+| **Learning through Execution** | Real projects provide opportunities to improve our methods. |
+| **Long-term Thinking** | We build capabilities that can support increasingly ambitious work. |
 
-We are investigating factors such as:
-
--  **Demand uncertainty**
--  **Product perishability**
--  **Replenishment time**
--  **Cost of overstock and stock-outs**
--  **Existing forecasting processes**
--  **Historical feedback loops**
--  **Seasonality and demand peaks**
--  **Magnitude and frequency of forecasting errors**
-
-The goal is not simply to find businesses where demand is difficult to predict.
-
-The goal is to identify situations where:
-
-> **forecasting error → meaningful loss → recurring problem → insufficient
-> existing process → measurable value from better forecasting**
-
-Market validation is therefore treated as an **empirical research problem**,
-rather than something assumed from model performance alone.
-
----
-
-## Validation Pipeline
-
-The same validation principles protect every product we release:
-
--  **Temporal validation** with embargo between training and evaluation
--  **Block bootstrap** by date, respecting temporal and cross-sectional structure
--  **Paired gap bootstrap** comparing the model against a baseline on the same days
--  **Permutation testing** for classification problems
-
-This pipeline has been extracted into a standalone open-source library:
-
-**[honest-validation-toolkit](https://github.com/EventHorizon-ia/honest-validation-toolkit)**
+We distinguish between what has been built, what has been experimentally demonstrated and what has been validated in real-world conditions.
 
 ---
 
 ## Repository Map
 
-| Repository | Purpose | Contents |
-|---|---|---|
-| [**eventhorizon-crypto**](https://github.com/EventHorizon-ia/eventhorizon-crypto) | Production code | Trading bot, execution engine, audit dashboard |
-| [**eventhorizon-demand**](https://github.com/EventHorizon-ia/eventhorizon-demand) | Production code | Forecasting API and model serving |
-| [**crypto-h0-edge**](https://github.com/EventHorizon-ia/crypto-h0-edge) | Research | Edge discovery, audit trail, permutation tests |
-| [**demand-m5**](https://github.com/EventHorizon-ia/demand-m5) | Research | M5 baseline, feature iteration, final model, metrics |
-| [**honest-validation-toolkit**](https://github.com/EventHorizon-ia/honest-validation-toolkit) | Shared library | Bootstrap, walk-forward, permutation, WAPE, MASE |
-
----
-
-## Philosophy
-
-| Principle | Description |
+| Repository | Purpose |
 |---|---|
-|  **Rigor over Hype** | Every result ships with documented limitations. |
-|  **Honesty over Marketing** | We publish failures as carefully as successes. |
-|  **Evidence over Assumptions** | A technically strong model is not assumed to be a valuable product without market evidence. |
-|  **Research over Guesswork** | ICP, product scope, and positioning are refined through real-world observations. |
+| [EventHorizon](https://github.com/EventHorizon-ia/EventHorizon) | Organization hub and central documentation |
+| [EventHorizon-Web](https://github.com/EventHorizon-ia/EventHorizon-Web) | Web division documentation and engineering |
+| [eventhorizon-demand](https://github.com/EventHorizon-ia/eventhorizon-demand) | Demand forecasting application |
+| [demand-m5](https://github.com/EventHorizon-ia/demand-m5) | Demand forecasting research |
+| [crypto-h0-edge](https://github.com/EventHorizon-ia/crypto-h0-edge) | Quantitative research |
+| [eventhorizon-crypto](https://github.com/EventHorizon-ia/eventhorizon-crypto) | Historical Crypto implementation |
+| [honest-validation-toolkit](https://github.com/EventHorizon-ia/honest-validation-toolkit) | Open-source validation methods |
 
 ---
 
-## Contributing
+## Our Direction
 
-EventHorizon is open to focused contributions, especially around:
+EventHorizon is being developed with a long-term perspective.
 
-- Documentation and reproducible examples
-- Time-series validation methods
-- Benchmark experiments
-- Tests and CI
-- Dashboard and data-visualization improvements
+Our immediate priority is strengthening EventHorizon-Web through practical software projects, client relationships and sustainable operations.
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) to get started.
+As our capabilities and resources grow, we intend to resume and expand our research activities through EventHorizon-AI.
 
----
+We believe meaningful technological progress requires both the ability to build and the discipline to investigate.
 
-## Author
-
-**Lucas — Brazil.**  
-**OBICT finalist.**
-
-Built **EventHorizon-AI independently**, from the forecasting systems and
-validation infrastructure to the audit tooling.
+**Build with purpose. Research with rigor. Engineer what comes next.**
 
 ---
 
 ## Links
 
-| Resource | URL |
-|---|---|
-|  **EventHorizon-AI Hub** | [github.com/EventHorizon-ia/EventHorizon](https://github.com/EventHorizon-ia/EventHorizon) |
-|  **Crypto Research** | [github.com/EventHorizon-ia/crypto-h0-edge](https://github.com/EventHorizon-ia/crypto-h0-edge) |
-|  **Demand Research** | [github.com/EventHorizon-ia/demand-m5](https://github.com/EventHorizon-ia/demand-m5) |
-|  **Validation Toolkit** | [github.com/EventHorizon-ia/honest-validation-toolkit](https://github.com/EventHorizon-ia/honest-validation-toolkit) |
-|  **EventHorizon Crypto Audit Dashboard** | [eventhorizon-ia.github.io](https://eventhorizon-ia.github.io/EventHorizon/dashboard-en.html) |
+- **GitHub Organization:** [github.com/EventHorizon-ia](https://github.com/EventHorizon-ia)
+- **Research Toolkit:** [honest-validation-toolkit](https://github.com/EventHorizon-ia/honest-validation-toolkit)
+- **Crypto Research Archive:** [crypto-h0-edge](https://github.com/EventHorizon-ia/crypto-h0-edge)
+- **Demand Research Archive:** [demand-m5](https://github.com/EventHorizon-ia/demand-m5)
 
 ---
 
 <p align="center">
 
-**EventHorizon-AI — Proof, not promises.**
+**EVENTHORIZON**
+
+*Engineering what comes next.*
 
 </p>
